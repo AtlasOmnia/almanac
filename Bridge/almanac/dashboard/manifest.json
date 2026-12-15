@@ -1,0 +1,9 @@
+{
+  "name": "almanac",
+  "version": "0.4.5",
+  "description": "Calendar panel for the Almanac Mac app",
+  "kind": "standalone",
+  "api": "plugin_api.py",
+  "requires_env": [],
+  "provides_hooks": []
+}

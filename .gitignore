@@ -1,0 +1,10 @@
+build/
+*.xcodeproj/xcuserdata/
+.DS_Store
+.build/
+*.dSYM/
+__pycache__/
+.pytest_cache/
+node_modules/
+*.pyc
+/.webview-runtime/

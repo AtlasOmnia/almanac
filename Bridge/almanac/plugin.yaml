@@ -1,0 +1,15 @@
+name: almanac
+version: 0.4.5
+description: Almanac calendar for Hermes — a Calendar panel in the Hermes app (Mac and remote clients), and tools to find, add, change and delete events and reminders and attach files, through the Almanac Mac app. Agent edits require human approval. Authenticated panel users can edit directly and download attachments.
+kind: standalone
+provides_tools:
+  - almanac_lookup
+  - almanac_find_time
+  - almanac_event_create
+  - almanac_event_update
+  - almanac_event_delete
+  - almanac_reminder_create
+  - almanac_reminder_change
+  - almanac_attachment_add
+  - almanac_attachment_remove
+provides_hooks: []

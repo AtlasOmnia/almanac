@@ -1,0 +1,27 @@
+{
+  "about": "Shared search cases (DEVELOPMENT.md §1). Every platform runs these: an event matches when every term matches title, location, notes, attendees or calendar name, ignoring case and accents. \"Quoted phrases\" must match as written.",
+  "events": {
+    "dentist": {"title": "Dentist checkup", "location": "Smile Dental, 12 Main St", "notes": "Bring insurance card", "attendees": [], "calendar": "Personal"},
+    "standup": {"title": "Team stand-up", "location": "", "notes": "Zoom: https://zoom.us/j/123", "attendees": ["Ana López", "Sam Kim"], "calendar": "Work"},
+    "cafe": {"title": "Café with Renée", "location": "Blue Bottle", "notes": "", "attendees": [], "calendar": "Personal"},
+    "board": {"title": "Board meeting", "location": "HQ room 4", "notes": "Q4 budget review", "attendees": ["Sam Kim"], "calendar": "Work"}
+  },
+  "cases": [
+    {"query": "dentist", "matches": ["dentist"]},
+    {"query": "DENTIST", "matches": ["dentist"]},
+    {"query": "main dentist", "matches": ["dentist"]},
+    {"query": "insurance", "matches": ["dentist"]},
+    {"query": "sam", "matches": ["standup", "board"]},
+    {"query": "lopez", "matches": ["standup"]},
+    {"query": "cafe renee", "matches": ["cafe"]},
+    {"query": "work", "matches": ["standup", "board"]},
+    {"query": "work budget", "matches": ["board"]},
+    {"query": "\"board meeting\"", "matches": ["board"]},
+    {"query": "\"meeting board\"", "matches": []},
+    {"query": "\"stand-up\" zoom", "matches": ["standup"]},
+    {"query": "dentist zoom", "matches": []},
+    {"query": "   ", "matches": []},
+    {"query": "\"unclosed quote", "matches": []},
+    {"query": "\"board", "matches": ["board"]}
+  ]
+}

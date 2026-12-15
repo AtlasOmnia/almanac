@@ -1,0 +1,698 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2630E39EF66D0150153B5F07 /* CalendarIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1146FB986A2EF108BAA01A /* CalendarIdentity.swift */; };
+		7EA40EFD9014E94D7B762A13 /* CalendarIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1146FB986A2EF108BAA01A /* CalendarIdentity.swift */; };
+		C1FCF11CCAB17C2BA0C5ACDF /* CalendarIdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 868F919D34DA9E10FF02DE9C /* CalendarIdentityTests.swift */; };
+		00048DD9768C735FBDE83B13 /* TravelBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CBB0911CECF12C3A16123E /* TravelBridge.swift */; };
+		01318A9E3BFC532939ECA8BC /* AttachmentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A9790A7340C1F1A1754E22 /* AttachmentService.swift */; };
+		09DC53F6348B98378F1A1E65 /* PrintTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224D7A7340BAD564137D0626 /* PrintTests.swift */; };
+		11A9A00D4E5C8F6F06F5DCC7 /* themes.json in Resources */ = {isa = PBXBuildFile; fileRef = EF259AD98FB296082F1E24E5 /* themes.json */; };
+		133446409F85D6B307787E1D /* PrintLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E36300866A0BFEDBCB2375A /* PrintLogic.swift */; };
+		15BF9D246A669493F4EC3997 /* NaturalLanguageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50343082B187189A0CB93654 /* NaturalLanguageParser.swift */; };
+		1727FF0C5A18A90603FA268E /* AlmanacSyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = C9C5CA091EE45AE301FE1772 /* AlmanacSyncKit */; };
+		1925FDE358B7C25B3023391C /* TemplateLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF27AB59313FC2E5496DF6D /* TemplateLogic.swift */; };
+		228EBE23FC7148E8E0455549 /* NaturalLanguageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50343082B187189A0CB93654 /* NaturalLanguageParser.swift */; };
+		23286522818CDA3F8548F656 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0929C0C66F3B984BCEC4AADC /* Theme.swift */; };
+		253D0989FB0028D2E2BE1CCB /* TravelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944037A4403795F37B64D1B3 /* TravelService.swift */; };
+		27AE08936E417E43CFCC820B /* SchedulingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A506DEDC5748D68E17798CF9 /* SchedulingTests.swift */; };
+		28169D28FFA8A6689BCBC99E /* TimeZoneLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1B02F32448C9823F755889 /* TimeZoneLogic.swift */; };
+		29775AFCAA5F2E45CDEC0C87 /* CalendarLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F4A52CEDCA3FB5B6B69DACF /* CalendarLogic.swift */; };
+		2CB4009A7769146ACBBEDEB5 /* SearchLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10DB969457391D0A13E59299 /* SearchLogic.swift */; };
+		38904F06D1B3D04BD8CBD966 /* AppearanceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFD91722746F8B61E9938045 /* AppearanceSettings.swift */; };
+		4947F499B39C409016C5A8E1 /* ListViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69C009841995889CB3F184FE /* ListViews.swift */; };
+		530B34A03F936A4FEABD8D72 /* TemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A4C783EC5BD3DD92D01C18 /* TemplateTests.swift */; };
+		5643BF1811D91049837BDBF1 /* SearchLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10DB969457391D0A13E59299 /* SearchLogic.swift */; };
+		58F6FBCB3BEE9A677F8C9491 /* CalendarViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EB409F2BC9B8F5D8F70339 /* CalendarViews.swift */; };
+		5E0821814BAA8684F164E4E6 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08B794575466C84CAE35D65 /* Models.swift */; };
+		6101133461D5C96E1BBA11FF /* Round2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7EE8735C605946FCFF7297 /* Round2Tests.swift */; };
+		62BEF5A1FB48F447034C7138 /* TravelBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CBB0911CECF12C3A16123E /* TravelBridge.swift */; };
+		635EE1D8FE173A62192BA7E4 /* PrintViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4665511FE26A9C4938A1E6D /* PrintViews.swift */; };
+		65CDBB9CB72FC221ECD3017F /* TimeZoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51791475337338A151768D03 /* TimeZoneTests.swift */; };
+		6A33EA222F7B0115BD0F8064 /* CalendarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF58C3F0BB43614AE941E27E /* CalendarStore.swift */; };
+		6C893D801AD12385BF0E8DA3 /* PanelsAndSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 734F422A2E101EB71A15EA85 /* PanelsAndSettings.swift */; };
+		6D15DCC593EB218A65893820 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0929C0C66F3B984BCEC4AADC /* Theme.swift */; };
+		6DA3AFC9F4C1F0C82E7FF719 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D16BF1CB5DDBB0C00595EB6 /* WidgetSnapshot.swift */; };
+		6F1AD7F899E795164A1B29BE /* ThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBB456CADF9C20E3EC2DC9F /* ThemeTests.swift */; };
+		6FD030B14F6D2A2EAFABD89A /* Round2Logic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62795DE784291EAD4CF7BC39 /* Round2Logic.swift */; };
+		761F6947F09D96C4F9E985E4 /* SearchListTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF09481B693539C48FED9C4 /* SearchListTests.swift */; };
+		76DF88CEB866D366F157B25E /* Phase1LogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CB1F036867CD9436C9C635 /* Phase1LogicTests.swift */; };
+		7FC8C101DF52EA156EF70F34 /* SchedulingLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95C7C8971F1E549D448F425F /* SchedulingLogic.swift */; };
+		84C368350D06AF629476D58A /* SmokeTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B54A983B5887A559FDCE5C25 /* SmokeTest.swift */; };
+		89BDD304BDC63B7F2E02C41E /* SidebarAndDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CDBF4DE8ABB6CBCE8B320D0 /* SidebarAndDetail.swift */; };
+		8E1FC25E883ED1083DD09C72 /* TemplateLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF27AB59313FC2E5496DF6D /* TemplateLogic.swift */; };
+		A2FFA6DD9C91671B637AAB77 /* SchedulingLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95C7C8971F1E549D448F425F /* SchedulingLogic.swift */; };
+		A3C7C6109B9D39652632BBFD /* SchedulingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 258383DC89DEBA2C61DD7B18 /* SchedulingViews.swift */; };
+		AC395BB56F989149EB8E67D6 /* HermesCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8BE4DC92750F57E764555E9 /* HermesCommand.swift */; };
+		AC565018B8B3083F83F7C9F1 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D16BF1CB5DDBB0C00595EB6 /* WidgetSnapshot.swift */; };
+		B13A550B223052D97FBB3583 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E12F95D1DEE4006A217BD7A3 /* DemoData.swift */; };
+		B2A1F4BED1BD01685D0C3B60 /* PrintLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E36300866A0BFEDBCB2375A /* PrintLogic.swift */; };
+		B3A91651EA79A29EAAD5798D /* Round2Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1BDB174C291A1F06DFF544E /* Round2Views.swift */; };
+		B717BBE4DCA18E2EEB402A56 /* themes.json in Resources */ = {isa = PBXBuildFile; fileRef = EF259AD98FB296082F1E24E5 /* themes.json */; };
+		C26675DDFD3384C912E2B596 /* Round2Logic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62795DE784291EAD4CF7BC39 /* Round2Logic.swift */; };
+		C58AC40CFACD416CC8A3B430 /* CalendarLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F4A52CEDCA3FB5B6B69DACF /* CalendarLogic.swift */; };
+		C5C02D732B4F0D3EA5877309 /* TravelBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A87CAE603CD267D13A0C4B6 /* TravelBridgeTests.swift */; };
+		C9D3DAA17435D653E7FD9E29 /* WidgetSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C601F49D29B93ADA45123B2 /* WidgetSnapshotTests.swift */; };
+		D1DCF396D7C8181A059BB896 /* TemplateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A9326EA40A1F25E1CB6DE4 /* TemplateViews.swift */; };
+		D94FC12571E424E2C0037F95 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAD8EC5904A0306C32434978 /* WeatherService.swift */; };
+		E0ECDC81298F8B37C46E0E9E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08B794575466C84CAE35D65 /* Models.swift */; };
+		E0FBDF3BFBD0B1B635F5737E /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C555E785DA5DF4BCB7F494E3 /* Intents.swift */; };
+		ED0F0BF2DAB0F1812B16F874 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B184FCBDE0D88AD89793E425 /* ContentView.swift */; };
+		ED1C5E5CAC8DAD941D8F2442 /* ThemeSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB52DBCC68496E2153AEB54 /* ThemeSupport.swift */; };
+		F1373F7C4C605F3AA60EE592 /* TimeZoneLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1B02F32448C9823F755889 /* TimeZoneLogic.swift */; };
+		F2DB75B477C674C76E22F673 /* WidgetSnapshotWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E339DA5742402B6B794078 /* WidgetSnapshotWriter.swift */; };
+		F557BF0E5E963C13E1C248D4 /* AlmanacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFF85657BBCE3309C62579A9 /* AlmanacTests.swift */; };
+		FB4AB96A1CBC39B59F78EB75 /* AlmanacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2880B92722B08D7DC2AAF77 /* AlmanacApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5E1146FB986A2EF108BAA01A /* CalendarIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarIdentity.swift; sourceTree = "<group>"; };
+		868F919D34DA9E10FF02DE9C /* CalendarIdentityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarIdentityTests.swift; sourceTree = "<group>"; };
+		0929C0C66F3B984BCEC4AADC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		0D16BF1CB5DDBB0C00595EB6 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		0FBB456CADF9C20E3EC2DC9F /* ThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeTests.swift; sourceTree = "<group>"; };
+		10DB969457391D0A13E59299 /* SearchLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchLogic.swift; sourceTree = "<group>"; };
+		10EB409F2BC9B8F5D8F70339 /* CalendarViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarViews.swift; sourceTree = "<group>"; };
+		1A87CAE603CD267D13A0C4B6 /* TravelBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelBridgeTests.swift; sourceTree = "<group>"; };
+		1DF27AB59313FC2E5496DF6D /* TemplateLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateLogic.swift; sourceTree = "<group>"; };
+		1EF07F5EA6E75266801E5D81 /* Sync */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sync; path = Sync; sourceTree = SOURCE_ROOT; };
+		224D7A7340BAD564137D0626 /* PrintTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintTests.swift; sourceTree = "<group>"; };
+		258383DC89DEBA2C61DD7B18 /* SchedulingViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulingViews.swift; sourceTree = "<group>"; };
+		2F4A52CEDCA3FB5B6B69DACF /* CalendarLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarLogic.swift; sourceTree = "<group>"; };
+		3C601F49D29B93ADA45123B2 /* WidgetSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotTests.swift; sourceTree = "<group>"; };
+		3E36300866A0BFEDBCB2375A /* PrintLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintLogic.swift; sourceTree = "<group>"; };
+		50343082B187189A0CB93654 /* NaturalLanguageParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalLanguageParser.swift; sourceTree = "<group>"; };
+		51791475337338A151768D03 /* TimeZoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeZoneTests.swift; sourceTree = "<group>"; };
+		5BF09481B693539C48FED9C4 /* SearchListTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchListTests.swift; sourceTree = "<group>"; };
+		5CDBF4DE8ABB6CBCE8B320D0 /* SidebarAndDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarAndDetail.swift; sourceTree = "<group>"; };
+		5E1B02F32448C9823F755889 /* TimeZoneLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeZoneLogic.swift; sourceTree = "<group>"; };
+		62795DE784291EAD4CF7BC39 /* Round2Logic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Round2Logic.swift; sourceTree = "<group>"; };
+		69C009841995889CB3F184FE /* ListViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViews.swift; sourceTree = "<group>"; };
+		734F422A2E101EB71A15EA85 /* PanelsAndSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelsAndSettings.swift; sourceTree = "<group>"; };
+		93E339DA5742402B6B794078 /* WidgetSnapshotWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotWriter.swift; sourceTree = "<group>"; };
+		944037A4403795F37B64D1B3 /* TravelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelService.swift; sourceTree = "<group>"; };
+		95C7C8971F1E549D448F425F /* SchedulingLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulingLogic.swift; sourceTree = "<group>"; };
+		A506DEDC5748D68E17798CF9 /* SchedulingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulingTests.swift; sourceTree = "<group>"; };
+		ABB52DBCC68496E2153AEB54 /* ThemeSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeSupport.swift; sourceTree = "<group>"; };
+		B08B794575466C84CAE35D65 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B184FCBDE0D88AD89793E425 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B4A4C783EC5BD3DD92D01C18 /* TemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateTests.swift; sourceTree = "<group>"; };
+		B4A9326EA40A1F25E1CB6DE4 /* TemplateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateViews.swift; sourceTree = "<group>"; };
+		B54A983B5887A559FDCE5C25 /* SmokeTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTest.swift; sourceTree = "<group>"; };
+		B5CBB0911CECF12C3A16123E /* TravelBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelBridge.swift; sourceTree = "<group>"; };
+		BA08C0B2D632202EB9766F37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BAD8EC5904A0306C32434978 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		BF58C3F0BB43614AE941E27E /* CalendarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarStore.swift; sourceTree = "<group>"; };
+		C555E785DA5DF4BCB7F494E3 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		C8CB1F036867CD9436C9C635 /* Phase1LogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase1LogicTests.swift; sourceTree = "<group>"; };
+		C9FD4683F2C782F5B3E97783 /* Almanac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Almanac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFD91722746F8B61E9938045 /* AppearanceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettings.swift; sourceTree = "<group>"; };
+		CFF85657BBCE3309C62579A9 /* AlmanacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlmanacTests.swift; sourceTree = "<group>"; };
+		D4665511FE26A9C4938A1E6D /* PrintViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintViews.swift; sourceTree = "<group>"; };
+		D8BE4DC92750F57E764555E9 /* HermesCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HermesCommand.swift; sourceTree = "<group>"; };
+		DC7EE8735C605946FCFF7297 /* Round2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Round2Tests.swift; sourceTree = "<group>"; };
+		E0A9790A7340C1F1A1754E22 /* AttachmentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentService.swift; sourceTree = "<group>"; };
+		E12F95D1DEE4006A217BD7A3 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
+		E1BDB174C291A1F06DFF544E /* Round2Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Round2Views.swift; sourceTree = "<group>"; };
+		E683EF81B77A6ED674CA3001 /* AlmanacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AlmanacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF259AD98FB296082F1E24E5 /* themes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = themes.json; sourceTree = "<group>"; };
+		F2880B92722B08D7DC2AAF77 /* AlmanacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlmanacApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		21AA2C1363DB27FB44C4C472 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1727FF0C5A18A90603FA268E /* AlmanacSyncKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2237D253C6D888B1B91591FE /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5C74F4EDC049012AB0808655 /* AlmanacTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		22C6907C66755A077C681BCF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C9FD4683F2C782F5B3E97783 /* Almanac.app */,
+				E683EF81B77A6ED674CA3001 /* AlmanacTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2AB0C8CECC4BBEC9E11DC736 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				E0A9790A7340C1F1A1754E22 /* AttachmentService.swift */,
+				BF58C3F0BB43614AE941E27E /* CalendarStore.swift */,
+				E12F95D1DEE4006A217BD7A3 /* DemoData.swift */,
+				D8BE4DC92750F57E764555E9 /* HermesCommand.swift */,
+				C555E785DA5DF4BCB7F494E3 /* Intents.swift */,
+				B54A983B5887A559FDCE5C25 /* SmokeTest.swift */,
+				944037A4403795F37B64D1B3 /* TravelService.swift */,
+				93E339DA5742402B6B794078 /* WidgetSnapshotWriter.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		2C5D9530C5EA3E53D17DF98B /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				1EF07F5EA6E75266801E5D81 /* Sync */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		5C74F4EDC049012AB0808655 /* AlmanacTests */ = {
+			isa = PBXGroup;
+			children = (
+				CFF85657BBCE3309C62579A9 /* AlmanacTests.swift */,
+				868F919D34DA9E10FF02DE9C /* CalendarIdentityTests.swift */,
+				C8CB1F036867CD9436C9C635 /* Phase1LogicTests.swift */,
+				224D7A7340BAD564137D0626 /* PrintTests.swift */,
+				DC7EE8735C605946FCFF7297 /* Round2Tests.swift */,
+				A506DEDC5748D68E17798CF9 /* SchedulingTests.swift */,
+				5BF09481B693539C48FED9C4 /* SearchListTests.swift */,
+				B4A4C783EC5BD3DD92D01C18 /* TemplateTests.swift */,
+				0FBB456CADF9C20E3EC2DC9F /* ThemeTests.swift */,
+				51791475337338A151768D03 /* TimeZoneTests.swift */,
+				1A87CAE603CD267D13A0C4B6 /* TravelBridgeTests.swift */,
+				3C601F49D29B93ADA45123B2 /* WidgetSnapshotTests.swift */,
+			);
+			path = AlmanacTests;
+			sourceTree = "<group>";
+		};
+		7A54398281A81C68828E1914 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				DE07411822A3ACC1D541A86D /* Almanac */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		81B9EE3843710F4BB8A136B2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CFD91722746F8B61E9938045 /* AppearanceSettings.swift */,
+				10EB409F2BC9B8F5D8F70339 /* CalendarViews.swift */,
+				B184FCBDE0D88AD89793E425 /* ContentView.swift */,
+				69C009841995889CB3F184FE /* ListViews.swift */,
+				734F422A2E101EB71A15EA85 /* PanelsAndSettings.swift */,
+				D4665511FE26A9C4938A1E6D /* PrintViews.swift */,
+				E1BDB174C291A1F06DFF544E /* Round2Views.swift */,
+				258383DC89DEBA2C61DD7B18 /* SchedulingViews.swift */,
+				5CDBF4DE8ABB6CBCE8B320D0 /* SidebarAndDetail.swift */,
+				B4A9326EA40A1F25E1CB6DE4 /* TemplateViews.swift */,
+				ABB52DBCC68496E2153AEB54 /* ThemeSupport.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BFBC5D8D319B4F1DE5B031DA /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				5E1146FB986A2EF108BAA01A /* CalendarIdentity.swift */,
+				2F4A52CEDCA3FB5B6B69DACF /* CalendarLogic.swift */,
+				B08B794575466C84CAE35D65 /* Models.swift */,
+				50343082B187189A0CB93654 /* NaturalLanguageParser.swift */,
+				3E36300866A0BFEDBCB2375A /* PrintLogic.swift */,
+				62795DE784291EAD4CF7BC39 /* Round2Logic.swift */,
+				95C7C8971F1E549D448F425F /* SchedulingLogic.swift */,
+				10DB969457391D0A13E59299 /* SearchLogic.swift */,
+				1DF27AB59313FC2E5496DF6D /* TemplateLogic.swift */,
+				0929C0C66F3B984BCEC4AADC /* Theme.swift */,
+				EF259AD98FB296082F1E24E5 /* themes.json */,
+				5E1B02F32448C9823F755889 /* TimeZoneLogic.swift */,
+				B5CBB0911CECF12C3A16123E /* TravelBridge.swift */,
+				0D16BF1CB5DDBB0C00595EB6 /* WidgetSnapshot.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		CC22D644B4A4A33C22603AAB = {
+			isa = PBXGroup;
+			children = (
+				2C5D9530C5EA3E53D17DF98B /* Packages */,
+				7A54398281A81C68828E1914 /* Sources */,
+				2237D253C6D888B1B91591FE /* Tests */,
+				22C6907C66755A077C681BCF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DDF3B27AEB63C9B35ABE00C2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BAD8EC5904A0306C32434978 /* WeatherService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DE07411822A3ACC1D541A86D /* Almanac */ = {
+			isa = PBXGroup;
+			children = (
+				F2880B92722B08D7DC2AAF77 /* AlmanacApp.swift */,
+				BA08C0B2D632202EB9766F37 /* Info.plist */,
+				BFBC5D8D319B4F1DE5B031DA /* Logic */,
+				DDF3B27AEB63C9B35ABE00C2 /* Services */,
+				2AB0C8CECC4BBEC9E11DC736 /* Store */,
+				81B9EE3843710F4BB8A136B2 /* Views */,
+			);
+			path = Almanac;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		94E88A672B7D400D71FEC737 /* Almanac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 69898D70E8D304E7D7202746 /* Build configuration list for PBXNativeTarget "Almanac" */;
+			buildPhases = (
+				F798A8A46FF915170A948DF8 /* Sources */,
+				29E86380EC3ECFC851269D98 /* Resources */,
+				21AA2C1363DB27FB44C4C472 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Almanac;
+			packageProductDependencies = (
+				C9C5CA091EE45AE301FE1772 /* AlmanacSyncKit */,
+			);
+			productName = Almanac;
+			productReference = C9FD4683F2C782F5B3E97783 /* Almanac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E22FA7E9245B2CC8ABBC595E /* AlmanacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C69D47B236D9575022D554A5 /* Build configuration list for PBXNativeTarget "AlmanacTests" */;
+			buildPhases = (
+				BC90C735CF0B69BC0C429729 /* Sources */,
+				DE1A40B3EF3D97458BEADB94 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AlmanacTests;
+			packageProductDependencies = (
+			);
+			productName = AlmanacTests;
+			productReference = E683EF81B77A6ED674CA3001 /* AlmanacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		40B4A799A175E8C54D7979DF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					94E88A672B7D400D71FEC737 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					E22FA7E9245B2CC8ABBC595E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 81CDF0E7A63776779076A27D /* Build configuration list for PBXProject "Almanac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CC22D644B4A4A33C22603AAB;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A419D3BD774D74071DB7858C /* XCLocalSwiftPackageReference "Sync" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 22C6907C66755A077C681BCF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				94E88A672B7D400D71FEC737 /* Almanac */,
+				E22FA7E9245B2CC8ABBC595E /* AlmanacTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		29E86380EC3ECFC851269D98 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				11A9A00D4E5C8F6F06F5DCC7 /* themes.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE1A40B3EF3D97458BEADB94 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B717BBE4DCA18E2EEB402A56 /* themes.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BC90C735CF0B69BC0C429729 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F557BF0E5E963C13E1C248D4 /* AlmanacTests.swift in Sources */,
+				2630E39EF66D0150153B5F07 /* CalendarIdentity.swift in Sources */,
+				C1FCF11CCAB17C2BA0C5ACDF /* CalendarIdentityTests.swift in Sources */,
+				C58AC40CFACD416CC8A3B430 /* CalendarLogic.swift in Sources */,
+				5E0821814BAA8684F164E4E6 /* Models.swift in Sources */,
+				228EBE23FC7148E8E0455549 /* NaturalLanguageParser.swift in Sources */,
+				76DF88CEB866D366F157B25E /* Phase1LogicTests.swift in Sources */,
+				133446409F85D6B307787E1D /* PrintLogic.swift in Sources */,
+				09DC53F6348B98378F1A1E65 /* PrintTests.swift in Sources */,
+				C26675DDFD3384C912E2B596 /* Round2Logic.swift in Sources */,
+				6101133461D5C96E1BBA11FF /* Round2Tests.swift in Sources */,
+				7FC8C101DF52EA156EF70F34 /* SchedulingLogic.swift in Sources */,
+				27AE08936E417E43CFCC820B /* SchedulingTests.swift in Sources */,
+				761F6947F09D96C4F9E985E4 /* SearchListTests.swift in Sources */,
+				2CB4009A7769146ACBBEDEB5 /* SearchLogic.swift in Sources */,
+				1925FDE358B7C25B3023391C /* TemplateLogic.swift in Sources */,
+				530B34A03F936A4FEABD8D72 /* TemplateTests.swift in Sources */,
+				6D15DCC593EB218A65893820 /* Theme.swift in Sources */,
+				6F1AD7F899E795164A1B29BE /* ThemeTests.swift in Sources */,
+				28169D28FFA8A6689BCBC99E /* TimeZoneLogic.swift in Sources */,
+				65CDBB9CB72FC221ECD3017F /* TimeZoneTests.swift in Sources */,
+				00048DD9768C735FBDE83B13 /* TravelBridge.swift in Sources */,
+				C5C02D732B4F0D3EA5877309 /* TravelBridgeTests.swift in Sources */,
+				6DA3AFC9F4C1F0C82E7FF719 /* WidgetSnapshot.swift in Sources */,
+				C9D3DAA17435D653E7FD9E29 /* WidgetSnapshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F798A8A46FF915170A948DF8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB4AB96A1CBC39B59F78EB75 /* AlmanacApp.swift in Sources */,
+				38904F06D1B3D04BD8CBD966 /* AppearanceSettings.swift in Sources */,
+				01318A9E3BFC532939ECA8BC /* AttachmentService.swift in Sources */,
+				7EA40EFD9014E94D7B762A13 /* CalendarIdentity.swift in Sources */,
+				29775AFCAA5F2E45CDEC0C87 /* CalendarLogic.swift in Sources */,
+				6A33EA222F7B0115BD0F8064 /* CalendarStore.swift in Sources */,
+				58F6FBCB3BEE9A677F8C9491 /* CalendarViews.swift in Sources */,
+				ED0F0BF2DAB0F1812B16F874 /* ContentView.swift in Sources */,
+				B13A550B223052D97FBB3583 /* DemoData.swift in Sources */,
+				AC395BB56F989149EB8E67D6 /* HermesCommand.swift in Sources */,
+				E0FBDF3BFBD0B1B635F5737E /* Intents.swift in Sources */,
+				4947F499B39C409016C5A8E1 /* ListViews.swift in Sources */,
+				E0ECDC81298F8B37C46E0E9E /* Models.swift in Sources */,
+				15BF9D246A669493F4EC3997 /* NaturalLanguageParser.swift in Sources */,
+				6C893D801AD12385BF0E8DA3 /* PanelsAndSettings.swift in Sources */,
+				B2A1F4BED1BD01685D0C3B60 /* PrintLogic.swift in Sources */,
+				635EE1D8FE173A62192BA7E4 /* PrintViews.swift in Sources */,
+				6FD030B14F6D2A2EAFABD89A /* Round2Logic.swift in Sources */,
+				B3A91651EA79A29EAAD5798D /* Round2Views.swift in Sources */,
+				A2FFA6DD9C91671B637AAB77 /* SchedulingLogic.swift in Sources */,
+				A3C7C6109B9D39652632BBFD /* SchedulingViews.swift in Sources */,
+				5643BF1811D91049837BDBF1 /* SearchLogic.swift in Sources */,
+				89BDD304BDC63B7F2E02C41E /* SidebarAndDetail.swift in Sources */,
+				84C368350D06AF629476D58A /* SmokeTest.swift in Sources */,
+				8E1FC25E883ED1083DD09C72 /* TemplateLogic.swift in Sources */,
+				D1DCF396D7C8181A059BB896 /* TemplateViews.swift in Sources */,
+				23286522818CDA3F8548F656 /* Theme.swift in Sources */,
+				ED1C5E5CAC8DAD941D8F2442 /* ThemeSupport.swift in Sources */,
+				F1373F7C4C605F3AA60EE592 /* TimeZoneLogic.swift in Sources */,
+				62BEF5A1FB48F447034C7138 /* TravelBridge.swift in Sources */,
+				253D0989FB0028D2E2BE1CCB /* TravelService.swift in Sources */,
+				D94FC12571E424E2C0037F95 /* WeatherService.swift in Sources */,
+				AC565018B8B3083F83F7C9F1 /* WidgetSnapshot.swift in Sources */,
+				F2DB75B477C674C76E22F673 /* WidgetSnapshotWriter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0DC4A751B7EBBC4E070E278C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.atlasomnia.almanac.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5319A4185A44D7367D464A31 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.atlasomnia.almanac.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		53F7C2543408D659E50CED42 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/Almanac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.atlasomnia.almanac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BDA79CE5928BEE47739F5806 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C76E339069F4B7F4501F08EC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EE0FFCC103D85A26991713CB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/Almanac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.atlasomnia.almanac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		69898D70E8D304E7D7202746 /* Build configuration list for PBXNativeTarget "Almanac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				53F7C2543408D659E50CED42 /* Debug */,
+				EE0FFCC103D85A26991713CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		81CDF0E7A63776779076A27D /* Build configuration list for PBXProject "Almanac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C76E339069F4B7F4501F08EC /* Debug */,
+				BDA79CE5928BEE47739F5806 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C69D47B236D9575022D554A5 /* Build configuration list for PBXNativeTarget "AlmanacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5319A4185A44D7367D464A31 /* Debug */,
+				0DC4A751B7EBBC4E070E278C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A419D3BD774D74071DB7858C /* XCLocalSwiftPackageReference "Sync" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Sync;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C9C5CA091EE45AE301FE1772 /* AlmanacSyncKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AlmanacSyncKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 40B4A799A175E8C54D7979DF /* Project object */;
+}

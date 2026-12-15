@@ -1,0 +1,61 @@
+name: Almanac
+options:
+  bundleIdPrefix: com.atlasomnia
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  AlmanacSync:
+    path: Sync
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+targets:
+  Almanac:
+    type: application
+    platform: macOS
+    sources: [Sources/Almanac]
+    dependencies:
+      - package: AlmanacSync
+        product: AlmanacSyncKit
+    info:
+      path: Sources/Almanac/Info.plist
+      properties:
+        CFBundleDisplayName: Almanac
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        NSCalendarsFullAccessUsageDescription: Almanac shows and edits the events in the calendars already set up on this Mac.
+        NSCalendarsUsageDescription: Almanac shows and edits the events in the calendars already set up on this Mac.
+        NSRemindersFullAccessUsageDescription: Almanac shows your reminders next to your calendar and lets you add and complete them.
+        NSRemindersUsageDescription: Almanac shows your reminders next to your calendar and lets you add and complete them.
+        NSHumanReadableCopyright: Copyright © 2026 AtlasOmnia
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.atlasomnia.almanac
+        GENERATE_INFOPLIST_FILE: NO
+  AlmanacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/AlmanacTests
+      - Sources/Almanac/Logic
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.atlasomnia.almanac.tests
+schemes:
+  Almanac:
+    build:
+      targets:
+        Almanac: all
+        AlmanacTests: [test]
+    test:
+      targets: [AlmanacTests]
