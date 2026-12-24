@@ -8,13 +8,24 @@ A Mac calendar for the accounts you already use. See your week, drag an appointm
 
 *Hermes Calendar panel with fictional events, rendered in the browser test harness.*
 
+## Install
+
+You need macOS 15 or later, on Apple silicon or Intel.
+
+1. Download `Almanac-0.1.0-macos-universal.dmg` from the [Releases page](https://github.com/AtlasOmnia/almanac/releases). Open it and drag Almanac to Applications.
+2. Open Almanac. macOS will block it the first time, because this free build isn't signed by an Apple-registered developer or checked by Apple.
+3. If you're comfortable with that, open **System Settings → Privacy & Security**, scroll to the message about Almanac and choose **Open Anyway**. Only do this for a copy from this repository. You can also read the code and build it yourself.
+4. Choose whether to allow access to Calendars and Reminders. Almanac shows the accounts already set up in **System Settings → Internet Accounts**.
+
+macOS may ask for calendar and reminder access again after you install a new version. There are no automatic updates. To check the download, compare `shasum -a 256` with the checksum on the release page.
+
 ## Build and try it
 
-This is a source preview, not a signed download. You need macOS 15 or later and Xcode with the macOS SDK. The Mac app uses SwiftUI, AppKit and EventKit. It does not require Hermes, Ruby or a separate server.
+To build it yourself you need macOS 15 or later and Xcode with the macOS SDK. The Mac app uses SwiftUI, AppKit and EventKit. It does not require Hermes, Ruby or a separate server.
 
 1. Open `Almanac.xcodeproj` in Xcode. Choose **Almanac → My Mac** and build. The `Sync` package supplies local edit checks only. It does not run a sync service.
 2. To explore sample events first, add `--demo` under **Product → Scheme → Edit Scheme → Run → Arguments** before running. Demo events are in memory. Don't connect an assistant to test demo data: command requests use the Mac's actual calendar, not the open demo window.
-3. For regular use, remove `--demo`. Use a trusted, locally built copy of `Almanac.app` in `~/Applications` or `/Applications` for automatic discovery. Don't replace a working copy while evaluating this preview. Use **System Settings → Internet Accounts** to add calendar accounts. Verify they appear in Apple Calendar first.
+3. For regular use, remove `--demo`. Use a trusted copy of `Almanac.app` in `~/Applications` or `/Applications` for automatic discovery. Don't replace a working copy while evaluating this preview. Use **System Settings → Internet Accounts** to add calendar accounts. Verify they appear in Apple Calendar first.
 4. Open Almanac and decide separately whether to grant full Calendars and Reminders access. Change either in **System Settings → Privacy & Security**. A changed build identity can require a new permission decision.
 
 Try **⌘L** and type `Lunch with Sam tomorrow 1pm`. Check the preview and calendar before saving. Use **⌘1** for Day, **⌘2** for Week, **⌘T** for Today and **⌘F** to search. In Settings choose an appearance, set working hours or configure travel. Templates and preferences stay on this Mac.

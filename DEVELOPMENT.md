@@ -10,6 +10,12 @@ xcrun xctest build/dd/Build/Products/Debug/AlmanacTests.xctest
 swift test --build-system native --package-path Sync
 ```
 
+The release download is a universal build, signed ad hoc and not notarized:
+
+```sh
+xcodebuild -project Almanac.xcodeproj -scheme Almanac -configuration Release -destination 'generic/platform=macOS' -derivedDataPath build/release -disableAutomaticPackageResolution -skipPackageUpdates ONLY_ACTIVE_ARCH=NO ARCHS='arm64 x86_64' CODE_SIGN_IDENTITY=- CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO build
+```
+
 The plugin uses Hermes's Python environment, FastAPI and multipart uploads. For tests, use an existing Hermes checkout and its Python with pytest, PyYAML and httpx. Set `ALMANAC_APPROVAL_HERMES_SOURCE` to the checkout. Run `python -B -m pytest -q -p no:cacheprovider --basetemp build/bridge-tests Bridge/almanac/tests` with a fresh disposable base directory; pytest clears that directory. The watchdog uses swiftc. Approval cases use isolated subprocesses and synthetic calendars.
 
 For the panel tests, copy `Bridge/almanac/desktop/tests/*.mjs` and `Bridge/almanac/desktop/plugin.js` (as `plugin.mjs`) into a disposable directory with React 19, react-dom, jsdom and @playwright/test available. Run there with Node 24 and Chrome:
