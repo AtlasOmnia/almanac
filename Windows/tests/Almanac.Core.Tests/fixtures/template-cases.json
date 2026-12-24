@@ -1,0 +1,31 @@
+{
+  "about": "Shared event-template cases (docs/FEATURES-3.md §9). Zone for anchors/expectations: America/New_York. `now` is 2026-11-02T14:20:00Z (9:20 AM EST, Monday).",
+  "zone": "America/New_York",
+  "now": "2026-11-02T14:20:00Z",
+  "payloads": [
+    {"record": {"name": "Gym", "title": "Gym", "durationMinutes": 60, "allDay": false, "location": "Equinox", "notes": "", "url": "", "calendarKey": "iCloud/Personal", "alertMinutes": 30, "startTime": "18:00", "timeZoneID": null},
+     "expect": {"name": "Gym", "durationMinutes": 60, "startTime": "18:00", "alertMinutes": 30, "timeZoneID": null}},
+    {"record": {"name": "  ", "title": "Standup", "durationMinutes": 2, "allDay": false, "location": "", "notes": "", "url": "", "calendarKey": null, "alertMinutes": -5, "startTime": "25:00", "timeZoneID": "Mars/Base"},
+     "expect": {"name": "Standup", "durationMinutes": 5, "startTime": null, "alertMinutes": null, "timeZoneID": null},
+     "note": "values from other devices are clamped: empty name -> title, duration >= 5, bad time/zone/alert dropped"},
+    {"record": {"name": "Trip", "title": "Trip", "durationMinutes": 999999, "allDay": true, "location": "", "notes": "", "url": "", "calendarKey": null, "alertMinutes": null, "startTime": "9:00", "timeZoneID": null},
+     "expect": {"name": "Trip", "durationMinutes": 20160, "startTime": null, "alertMinutes": null, "timeZoneID": null},
+     "note": "max 14 days; startTime needs HH:mm"}
+  ],
+  "times": [
+    {"template": {"durationMinutes": 60, "startTime": "18:00"}, "anchor": "2026-11-05T05:00:00Z", "anchorHasTime": false,
+     "start": "2026-11-05T23:00:00Z", "end": "2026-11-06T00:00:00Z", "note": "fixed start 6 PM on the chosen day"},
+    {"template": {"durationMinutes": 30, "startTime": "18:00"}, "anchor": "2026-11-05T15:00:00Z", "anchorHasTime": true,
+     "start": "2026-11-05T23:00:00Z", "end": "2026-11-05T23:30:00Z", "note": "fixed start wins over a clicked slot in the app"},
+    {"template": {"durationMinutes": 45}, "anchor": "2026-11-05T15:30:00Z", "anchorHasTime": true,
+     "start": "2026-11-05T15:30:00Z", "end": "2026-11-05T16:15:00Z", "note": "clicked slot"},
+    {"template": {"durationMinutes": 60}, "anchor": "2026-11-02T05:00:00Z", "anchorHasTime": false,
+     "start": "2026-11-02T15:00:00Z", "end": "2026-11-02T16:00:00Z", "note": "today, no time: next whole hour (10 AM)"},
+    {"template": {"durationMinutes": 90}, "anchor": "2026-11-04T05:00:00Z", "anchorHasTime": false,
+     "start": "2026-11-04T14:00:00Z", "end": "2026-11-04T15:30:00Z", "note": "another day, no time: 9 AM"},
+    {"template": {"durationMinutes": 2880, "allDay": true}, "anchor": "2026-11-04T18:00:00Z", "anchorHasTime": true,
+     "start": "2026-11-04T05:00:00Z", "end": "2026-11-06T05:00:00Z", "note": "all-day, 2 days from the chosen day (end exclusive)"},
+    {"template": {"durationMinutes": 60, "startTime": "09:00", "timeZoneID": "Asia/Tokyo"}, "anchor": "2026-11-05T05:00:00Z", "anchorHasTime": false,
+     "start": "2026-11-05T00:00:00Z", "end": "2026-11-05T01:00:00Z", "note": "9 AM Tokyo on Nov 5 (Tokyo date of the anchor instant)"}
+  ]
+}

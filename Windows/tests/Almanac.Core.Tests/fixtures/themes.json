@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "density": {
+    "compact":     { "hourHeight": 40, "eventTitleSize": 11, "rowSpacing": 2 },
+    "regular":     { "hourHeight": 52, "eventTitleSize": 12, "rowSpacing": 4 },
+    "comfortable": { "hourHeight": 64, "eventTitleSize": 13, "rowSpacing": 6 }
+  },
+  "themes": [
+    {
+      "id": "classic", "name": "Classic", "forcedAppearance": null,
+      "style": { "eventStyle": "bar", "eventCornerRadius": 6, "eventTintOpacity": { "light": 0.20, "dark": 0.30 },
+                 "fontWeight": "semibold", "fontDesign": "default", "density": "regular" },
+      "light": { "accent": "#007AFF", "background": "#FFFFFF", "surface": "#F5F5F7", "surfaceAlt": "#FAFAFA", "gridLine": "#E5E5EA",
+                 "textPrimary": "#1C1C1E", "textSecondary": "#6E6E73", "todayAlpha": 0.08, "weekendShade": "#00000008",
+                 "offHoursShade": "#0000000A", "nowLine": "#FF3B30" },
+      "dark":  { "accent": "#0A84FF", "background": "#1C1C1E", "surface": "#2C2C2E", "surfaceAlt": "#242426", "gridLine": "#3A3A3C",
+                 "textPrimary": "#F2F2F7", "textSecondary": "#98989F", "todayAlpha": 0.15, "weekendShade": "#FFFFFF08",
+                 "offHoursShade": "#00000033", "nowLine": "#FF453A" }
+    },
+    {
+      "id": "midnight", "name": "Midnight", "forcedAppearance": "dark",
+      "style": { "eventStyle": "filled", "eventCornerRadius": 8, "eventTintOpacity": { "light": 0.30, "dark": 0.30 },
+                 "fontWeight": "medium", "fontDesign": "rounded", "density": "regular" },
+      "light": { "accent": "#7C9CFF", "background": "#0B1020", "surface": "#111831", "surfaceAlt": "#0E1428", "gridLine": "#1E2742",
+                 "textPrimary": "#E6EAF5", "textSecondary": "#8A93AD", "todayAlpha": 0.13, "weekendShade": "#FFFFFF06",
+                 "offHoursShade": "#00000040", "nowLine": "#FF6B8A" },
+      "dark":  { "accent": "#7C9CFF", "background": "#0B1020", "surface": "#111831", "surfaceAlt": "#0E1428", "gridLine": "#1E2742",
+                 "textPrimary": "#E6EAF5", "textSecondary": "#8A93AD", "todayAlpha": 0.13, "weekendShade": "#FFFFFF06",
+                 "offHoursShade": "#00000040", "nowLine": "#FF6B8A" }
+    },
+    {
+      "id": "paper", "name": "Paper", "forcedAppearance": "light",
+      "style": { "eventStyle": "outlined", "eventCornerRadius": 3, "eventTintOpacity": { "light": 0.12, "dark": 0.12 },
+                 "fontWeight": "regular", "fontDesign": "serif", "density": "comfortable" },
+      "light": { "accent": "#B5542D", "background": "#FBF7EF", "surface": "#F3EDE1", "surfaceAlt": "#F7F2E8", "gridLine": "#E4DACA",
+                 "textPrimary": "#2B2620", "textSecondary": "#7A6F60", "todayAlpha": 0.08, "weekendShade": "#6B5A4008",
+                 "offHoursShade": "#6B5A4010", "nowLine": "#C0392B" },
+      "dark":  { "accent": "#B5542D", "background": "#FBF7EF", "surface": "#F3EDE1", "surfaceAlt": "#F7F2E8", "gridLine": "#E4DACA",
+                 "textPrimary": "#2B2620", "textSecondary": "#7A6F60", "todayAlpha": 0.08, "weekendShade": "#6B5A4008",
+                 "offHoursShade": "#6B5A4010", "nowLine": "#C0392B" }
+    },
+    {
+      "id": "ocean", "name": "Ocean", "forcedAppearance": null,
+      "style": { "eventStyle": "tinted", "eventCornerRadius": 10, "eventTintOpacity": { "light": 0.22, "dark": 0.32 },
+                 "fontWeight": "medium", "fontDesign": "default", "density": "regular" },
+      "light": { "accent": "#0E7C9B", "background": "#F7FBFC", "surface": "#EAF4F7", "surfaceAlt": "#F1F8FA", "gridLine": "#D3E6EC",
+                 "textPrimary": "#0F2A33", "textSecondary": "#557380", "todayAlpha": 0.09, "weekendShade": "#0E7C9B08",
+                 "offHoursShade": "#0F2A330A", "nowLine": "#E4572E" },
+      "dark":  { "accent": "#3CC4E6", "background": "#0D1B21", "surface": "#12262E", "surfaceAlt": "#10222A", "gridLine": "#1F3B45",
+                 "textPrimary": "#E3F2F6", "textSecondary": "#8CB0BC", "todayAlpha": 0.15, "weekendShade": "#FFFFFF06",
+                 "offHoursShade": "#00000033", "nowLine": "#FF7A59" }
+    },
+    {
+      "id": "forest", "name": "Forest", "forcedAppearance": null,
+      "style": { "eventStyle": "bar", "eventCornerRadius": 4, "eventTintOpacity": { "light": 0.18, "dark": 0.28 },
+                 "fontWeight": "regular", "fontDesign": "default", "density": "compact" },
+      "light": { "accent": "#2F7D4F", "background": "#F8FAF6", "surface": "#EDF2E8", "surfaceAlt": "#F3F6EF", "gridLine": "#D9E2D0",
+                 "textPrimary": "#1E2A1F", "textSecondary": "#5F6F5F", "todayAlpha": 0.09, "weekendShade": "#2F7D4F08",
+                 "offHoursShade": "#1E2A1F0A", "nowLine": "#D9480F" },
+      "dark":  { "accent": "#6CC08B", "background": "#121812", "surface": "#1A231A", "surfaceAlt": "#161E16", "gridLine": "#2A362A",
+                 "textPrimary": "#E6EFE4", "textSecondary": "#95A894", "todayAlpha": 0.14, "weekendShade": "#FFFFFF06",
+                 "offHoursShade": "#00000033", "nowLine": "#FF8A4C" }
+    },
+    {
+      "id": "sunset", "name": "Sunset", "forcedAppearance": null,
+      "style": { "eventStyle": "filled", "eventCornerRadius": 12, "eventTintOpacity": { "light": 0.24, "dark": 0.34 },
+                 "fontWeight": "semibold", "fontDesign": "rounded", "density": "comfortable" },
+      "light": { "accent": "#E8613C", "background": "#FFF9F5", "surface": "#FDEEE6", "surfaceAlt": "#FFF4EE", "gridLine": "#F3D9CC",
+                 "textPrimary": "#3A1F17", "textSecondary": "#8A5B4C", "todayAlpha": 0.09, "weekendShade": "#E8613C08",
+                 "offHoursShade": "#3A1F170A", "nowLine": "#8E44AD" },
+      "dark":  { "accent": "#FF8A5C", "background": "#1E1411", "surface": "#2A1B16", "surfaceAlt": "#241713", "gridLine": "#3D2A23",
+                 "textPrimary": "#FBE9E1", "textSecondary": "#C29A8B", "todayAlpha": 0.15, "weekendShade": "#FFFFFF06",
+                 "offHoursShade": "#00000033", "nowLine": "#C77DFF" }
+    }
+  ],
+  "resolveCases": [
+    { "selection": { "themeId": "classic", "accentOverride": null, "appearance": "auto" }, "system": "dark",
+      "expect": { "mode": "dark", "accent": "#0A84FF", "eventStyle": "bar", "hourHeight": 52 } },
+    { "selection": { "themeId": "midnight", "accentOverride": null, "appearance": "light" }, "system": "light",
+      "expect": { "mode": "dark", "accent": "#7C9CFF", "eventStyle": "filled", "hourHeight": 52 } },
+    { "selection": { "themeId": "paper", "accentOverride": "#5E5CE6", "appearance": "dark" }, "system": "dark",
+      "expect": { "mode": "light", "accent": "#5E5CE6", "eventStyle": "outlined", "hourHeight": 64 } },
+    { "selection": { "themeId": "ocean", "accentOverride": null, "appearance": "light" }, "system": "dark",
+      "expect": { "mode": "light", "accent": "#0E7C9B", "eventStyle": "tinted", "hourHeight": 52 } },
+    { "selection": { "themeId": "forest", "accentOverride": "#ff2d55", "appearance": "auto" }, "system": "light",
+      "expect": { "mode": "light", "accent": "#FF2D55", "eventStyle": "bar", "hourHeight": 40 } },
+    { "selection": { "themeId": "no-such-theme", "accentOverride": "not-a-color", "appearance": "weird" }, "system": "light",
+      "expect": { "mode": "light", "accent": "#007AFF", "eventStyle": "bar", "hourHeight": 52 } }
+  ]
+}

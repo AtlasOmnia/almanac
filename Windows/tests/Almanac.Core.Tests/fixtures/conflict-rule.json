@@ -1,0 +1,9 @@
+[
+  {"name": "later updatedAt wins", "a": {"updatedAt": 2, "deviceId": "A"}, "b": {"updatedAt": 1, "deviceId": "Z"}, "aWins": true},
+  {"name": "earlier updatedAt loses", "a": {"updatedAt": 1, "deviceId": "Z"}, "b": {"updatedAt": 2, "deviceId": "A"}, "aWins": false},
+  {"name": "tie: larger deviceId wins", "a": {"updatedAt": 5, "deviceId": "b"}, "b": {"updatedAt": 5, "deviceId": "a"}, "aWins": true},
+  {"name": "tie: smaller deviceId loses", "a": {"updatedAt": 5, "deviceId": "a"}, "b": {"updatedAt": 5, "deviceId": "b"}, "aWins": false},
+  {"name": "identical is not newer", "a": {"updatedAt": 5, "deviceId": "a"}, "b": {"updatedAt": 5, "deviceId": "a"}, "aWins": false},
+  {"name": "ordinal compare, not culture (uppercase sorts before lowercase)", "a": {"updatedAt": 7, "deviceId": "a1"}, "b": {"updatedAt": 7, "deviceId": "Z9"}, "aWins": true},
+  {"name": "uuid device ids", "a": {"updatedAt": 1793289184703, "deviceId": "f66f91c5-2427-495b-aafc-d2997e3507f0"}, "b": {"updatedAt": 1793289184703, "deviceId": "906da338-f1f5-4823-90a9-2f482f7df3d7"}, "aWins": true}
+]

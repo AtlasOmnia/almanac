@@ -1,0 +1,10 @@
+{
+  "solution": {
+    "path": "Almanac.sln",
+    "projects": [
+      "src\\Almanac.Core\\Almanac.Core.csproj",
+      "src\\Almanac.Cli\\Almanac.Cli.csproj",
+      "tests\\Almanac.Core.Tests\\Almanac.Core.Tests.csproj"
+    ]
+  }
+}

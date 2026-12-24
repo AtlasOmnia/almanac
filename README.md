@@ -8,7 +8,7 @@ A Mac calendar for the accounts you already use. See your week, drag an appointm
 
 *Hermes Calendar panel with fictional events, rendered in the browser test harness.*
 
-## Install
+## Install on a Mac
 
 You need macOS 15 or later, on Apple silicon or Intel.
 
@@ -18,6 +18,12 @@ You need macOS 15 or later, on Apple silicon or Intel.
 4. Choose whether to allow access to Calendars and Reminders. Almanac shows the accounts already set up in **System Settings → Internet Accounts**.
 
 macOS may ask for calendar and reminder access again after you install a new version. There are no automatic updates. To check the download, compare `shasum -a 256` with the checksum on the release page.
+
+## Windows preview
+
+There is a separate native app for 64-bit Windows 10 (1809 or later) and Windows 11. It is not the same as the Mac app: events and reminders stay on that PC, and it does not connect to Google, Outlook or iCloud accounts. It supports repeating events, Windows alerts and read-only calendar links.
+
+See [install and build steps](Windows/README.md). Hermes and Ruby integrations need the Mac app.
 
 ## Build and try it
 
@@ -38,6 +44,6 @@ Try **⌘L** and type `Lunch with Sam tomorrow 1pm`. Check the preview and calen
 | [Hermes Calendar panel and agent tools](Bridge/almanac/README.md) | Optional plugin on a trusted Hermes host running on this Mac | Read and edit. Agent changes need human approval; actions you take directly in the panel are separate. |
 | Ruby for Hermes | In a Ruby build with Almanac support, open **Controls → Choices → Almanac**. Review each source and confirm. The Hermes Calendar plugin is not needed for Ruby. | Read-only Calendar, Reminders and Apple Maps travel estimates. Travel depends on Calendar; turning Calendar off also stops travel. |
 
-Windows and Linux cannot host the native app or the EventKit bridge. A remote Hermes client still depends on the Mac host. This repository does not include a phone relay or native Windows client.
+Windows and Linux cannot host the native app or the EventKit bridge. A remote Hermes client still depends on the Mac host. The Windows preview does not provide it. This repository does not include a phone relay.
 
 Read [what leaves your Mac](PRIVACY.md) before enabling assistants, travel or weather. See [testing and dependencies](DEVELOPMENT.md) for the offline test workflow.

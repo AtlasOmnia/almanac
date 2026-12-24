@@ -1,0 +1,125 @@
+<UserControl
+    x:Class="Almanac.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Width="600" Height="570" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{Binding StorageNotice}" TextWrapping="Wrap" FontSize="12" Opacity="0.75" />
+        <TabView Grid.Row="1" IsAddTabButtonVisible="False" CanDragTabs="False" CanReorderTabs="False">
+            <TabViewItem Header="Appearance" IsClosable="False">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="12" Padding="8,16,16,16">
+                        <TextBlock Text="Appearance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="Theme, accent, and mode apply immediately. No need to save preferences."
+                                   FontSize="12" Opacity="0.75" TextWrapping="Wrap" />
+                        <Grid x:Name="ThemeSwatches" RowSpacing="8" ColumnSpacing="8" HorizontalAlignment="Stretch"
+                              AutomationProperties.Name="Calendar themes">
+                            <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                        </Grid>
+                        <TextBlock Text="Accent" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <StackPanel x:Name="AccentSwatches" Spacing="8" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Custom color…" AutomationProperties.Name="Choose a custom accent color">
+                                <Button.Flyout>
+                                    <Flyout Opened="CustomAccentFlyoutOpened">
+                                        <ColorPicker x:Name="CustomAccentPicker" IsAlphaEnabled="False" IsMoreButtonVisible="False"
+                                                     IsColorChannelTextInputVisible="True" ColorChanged="CustomAccentColorChanged" />
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+                            <TextBox Width="138" MaxLength="9" PlaceholderText="#RRGGBB" AutomationProperties.Name="Custom accent hex color"
+                                     Text="{Binding CustomAccent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     LostFocus="CustomAccentLostFocus" KeyDown="CustomAccentKeyDown" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding ThemeError}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <ComboBox Header="Mode" SelectedValuePath="Tag" SelectedValue="{Binding SelectedAppearance, Mode=TwoWay}"
+                                  IsEnabled="{Binding CanChangeAppearance}" HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="Appearance mode">
+                            <ComboBoxItem Content="Light" Tag="light" />
+                            <ComboBoxItem Content="Dark" Tag="dark" />
+                            <ComboBoxItem Content="Auto" Tag="auto" />
+                        </ComboBox>
+                        <TextBlock Text="{Binding AppearanceNote}" TextWrapping="Wrap" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabViewItem>
+            <TabViewItem Header="Templates" IsClosable="False"><ContentControl x:Name="TemplatesHost" /></TabViewItem>
+            <TabViewItem Header="General" IsClosable="False">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" IsEnabled="{Binding CanEditPreferences}">
+                    <StackPanel Spacing="14" Padding="8,16,16,16">
+                        <TextBlock Text="Time zones" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBox Header="Second time-zone ID" PlaceholderText="None"
+                                 Text="{Binding SecondTimeZone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="Use a Windows or IANA ID, such as Pacific Standard Time or America/Los_Angeles. Leave empty to hide the second time zone."
+                                   FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+                        <TextBlock Text="Working hours" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
+                        <NumberBox Header="Workday starts (0–23)" Minimum="0" Maximum="23" SmallChange="1" SpinButtonPlacementMode="Compact"
+                                   Value="{Binding WorkStartHour, Mode=TwoWay}" />
+                        <NumberBox Header="Workday ends (1–24)" Minimum="1" Maximum="24" SmallChange="1" SpinButtonPlacementMode="Compact"
+                                   Value="{Binding WorkEndHour, Mode=TwoWay}" />
+                        <NumberBox Header="Minimum free slot (minutes)" Minimum="15" Maximum="240" SmallChange="15" SpinButtonPlacementMode="Compact"
+                                   Value="{Binding MinimumSlotMinutes, Mode=TwoWay}" />
+                        <CheckBox Content="Include weekends in availability" IsChecked="{Binding IncludeWeekends, Mode=TwoWay}" />
+                        <TextBlock Text="Working hours are used when calculating availability. Save preferences to apply changes."
+                                   FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabViewItem>
+            <TabViewItem Header="Travel" IsClosable="False">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" IsEnabled="{Binding CanEditPreferences}">
+                    <StackPanel Spacing="14" Padding="8,16,16,16">
+                        <TextBox Header="Home address" Text="{Binding HomeAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <ComboBox Header="Usually travel by" ItemsSource="{Binding TransportChoices}" SelectedItem="{Binding DefaultTransport, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+                        <CheckBox Content="Automatic travel for located events (preference)" IsChecked="{Binding AutomaticTravel, Mode=TwoWay}" />
+                        <NumberBox Header="Time-to-leave buffer (minutes)" Minimum="0" Maximum="60" SmallChange="5" SpinButtonPlacementMode="Compact"
+                                   Value="{Binding TravelBuffer, Mode=TwoWay}" />
+                        <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Routing provider needed"
+                                 Message="Windows does not have a routing provider configured. Automatic travel is saved as a preference only; no automatic route estimates, leave alarms, or calendar travel blocks are created. Fixed travel times can be set per event." />
+                        <TextBlock Text="Existing per-event travel metadata is retained. Save preferences to apply home, automatic-travel, and buffer changes."
+                                   TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabViewItem>
+            <TabViewItem Header="Subscriptions" IsClosable="False">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="12" Padding="8,16,16,16">
+                        <TextBlock Text="Read-only ICS calendars" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBox Header="Calendar name" Text="{Binding SubscriptionTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditPreferences}" />
+                        <TextBox Header="HTTPS or webcal URL" PlaceholderText="https://example.com/calendar.ics" IsEnabled="{Binding CanEditPreferences}"
+                                 Text="{Binding SubscriptionUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Content="Add subscription" Command="{Binding AddSubscriptionCommand}" />
+                        <TextBlock Text="Adding downloads the feed. Subscribed events are read-only. Removing a subscription removes its downloaded events, not the source calendar."
+                                   TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
+                        <ListView ItemsSource="{Binding Subscriptions}" SelectedItem="{Binding SelectedSubscription, Mode=TwoWay}"
+                                  SelectionMode="Single" MaxHeight="190" MinHeight="55" IsEnabled="{Binding CanEditPreferences}"
+                                  AutomationProperties.Name="ICS subscriptions">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Spacing="2" Padding="0,4">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Url}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Updated}" FontSize="12" Opacity="0.65" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Refresh subscriptions" Command="{Binding RefreshSubscriptionsCommand}" />
+                            <Button Content="Remove selected" Command="{Binding RemoveSubscriptionCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabViewItem>
+        </TabView>
+        <StackPanel Grid.Row="2" Spacing="8">
+            <ProgressBar IsIndeterminate="{Binding IsBusy}" Height="3" />
+            <TextBlock Text="{Binding Status}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock Text="{Binding Error}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" AutomationProperties.LiveSetting="Polite" />
+            <Button Content="Save preferences" Command="{Binding SaveCommand}" HorizontalAlignment="Right" />
+        </StackPanel>
+    </Grid>
+</UserControl>

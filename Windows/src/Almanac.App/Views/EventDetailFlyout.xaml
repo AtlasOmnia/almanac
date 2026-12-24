@@ -1,0 +1,33 @@
+<Flyout
+    x:Class="Almanac.App.Views.EventDetailFlyout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Placement="Right">
+    <ScrollViewer x:Name="DetailsRoot" MaxHeight="600" VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="350" Spacing="14" Padding="4">
+            <TextBlock x:Name="DetailTitle" Text="{Binding Title}" Style="{StaticResource TitleTextBlockStyle}"
+                       TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            <ItemsControl ItemsSource="{Binding Lines}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Spacing="3" Margin="0,0,0,12">
+                            <TextBlock Text="{Binding Label}" FontSize="12" Opacity="0.65" Tag="secondary" />
+                            <TextBlock Text="{Binding Value}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <HyperlinkButton Content="{Binding LinkLabel}" NavigateUri="{Binding LinkUri}"
+                             Visibility="{Binding LinkVisibility}" HorizontalAlignment="Left" />
+            <HyperlinkButton Content="Directions" NavigateUri="{Binding DirectionsUri}"
+                             Visibility="{Binding DirectionsVisibility}" HorizontalAlignment="Left" />
+            <StackPanel x:Name="AttachmentHost" />
+            <Border x:Name="DetailDivider" Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <Button Content="{Binding EditorActionLabel}" Click="EditClicked" IsEnabled="{Binding CanOpenEditor}" />
+                <Button Grid.Column="2" Content="Delete…" Click="DeleteClicked" IsEnabled="{Binding CanEdit}" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Flyout>

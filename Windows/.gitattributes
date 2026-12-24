@@ -1,0 +1,7 @@
+# Shared fixtures are byte-authoritative, including line endings.
+/src/Almanac.Core/Themes/themes.json binary
+/tests/Almanac.Core.Tests/fixtures/themes.json binary
+/tests/Almanac.Core.Tests/fixtures/search-cases.json binary
+/tests/Almanac.Core.Tests/fixtures/timezone-cases.json binary
+/tests/Almanac.Core.Tests/fixtures/template-cases.json binary
+/tests/Almanac.Core.Tests/fixtures/scheduling-cases.json binary

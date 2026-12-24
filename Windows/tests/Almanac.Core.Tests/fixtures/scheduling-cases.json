@@ -1,0 +1,37 @@
+{
+  "about": "Shared group-scheduling cases (docs/FEATURES-3.md §3). Zone America/New_York; working hours 9–17; times are start times of free slots (step 30 min, aligned to :00/:30). `now` is before the day.",
+  "zone": "America/New_York",
+  "now": "2026-11-01T12:00:00Z",
+  "day": "2026-11-03",
+  "candidates": [
+    {"note": "nobody busy: 9:00..16:00 for 60 min",
+     "durationMinutes": 60, "people": [],
+     "expectCount": 15, "expectFirst": "09:00", "expectLast": "16:00"},
+    {"note": "me busy 9-12, Ana busy 13-15: 12:00 and 15:00, 15:30, 16:00 (for 60 min only 12:00, 15:00, 15:30, 16:00)",
+     "durationMinutes": 60,
+     "people": [{"who": "me", "busy": [["09:00", "12:00"]]}, {"who": "Ana", "busy": [["13:00", "15:00"]]}],
+     "expect": ["12:00", "15:00", "15:30", "16:00"]},
+    {"note": "overlapping and touching busy times merge; a 10:15 end aligns to 10:30",
+     "durationMinutes": 30,
+     "people": [{"who": "me", "busy": [["09:00", "10:00"], ["09:30", "10:15"]]}, {"who": "Sam", "busy": [["10:30", "16:30"]]}],
+     "expect": ["16:30"]},
+    {"note": "a 45-min gap fits one 30-min slot at the aligned start only",
+     "durationMinutes": 30,
+     "people": [{"who": "me", "busy": [["09:00", "11:15"], ["12:00", "17:00"]]}],
+     "expect": ["11:30"]},
+    {"note": "all day busy for someone: nothing",
+     "durationMinutes": 30,
+     "people": [{"who": "Ana", "busy": [["08:00", "18:00"]]}],
+     "expect": []}
+  ],
+  "suggest": [
+    {"note": "spread: earliest of each day first, then times 2 h apart",
+     "slots": ["2026-11-03 09:00", "2026-11-03 09:30", "2026-11-03 11:00", "2026-11-04 14:00", "2026-11-04 14:30", "2026-11-05 10:00"],
+     "limit": 4,
+     "expect": ["2026-11-03 09:00", "2026-11-03 11:00", "2026-11-04 14:00", "2026-11-05 10:00"]},
+    {"note": "not enough spread-out times: fill with earliest remaining",
+     "slots": ["2026-11-03 09:00", "2026-11-03 09:30", "2026-11-03 10:00"],
+     "limit": 3,
+     "expect": ["2026-11-03 09:00", "2026-11-03 09:30", "2026-11-03 10:00"]}
+  ]
+}

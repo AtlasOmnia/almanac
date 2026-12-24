@@ -1,0 +1,19 @@
+{
+  "about": "Shared time-zone cases (docs/FEATURES-3.md §8). keepWallClock: the same clock time in another zone. needsLabel: show the event's own zone only when its UTC offset differs from the viewer's at that moment.",
+  "keepWallClock": [
+    {"from": "America/New_York", "to": "America/Los_Angeles", "utc": "2026-11-10T14:00:00Z", "expect": "2026-11-10T17:00:00Z", "note": "9:00 NY -> 9:00 LA"},
+    {"from": "America/New_York", "to": "Asia/Tokyo", "utc": "2026-11-10T14:00:00Z", "expect": "2026-11-10T00:00:00Z", "note": "9:00 NY -> 9:00 Tokyo"},
+    {"from": "Europe/London", "to": "Asia/Kolkata", "utc": "2026-07-01T08:30:00Z", "expect": "2026-07-01T04:00:00Z", "note": "9:30 BST -> 9:30 IST (+5:30)"},
+    {"from": "UTC", "to": "America/New_York", "utc": "2027-03-14T02:30:00Z", "expect": "2027-03-14T07:30:00Z", "note": "2:30 does not exist in NY that day; moves forward an hour (3:30 EDT)"},
+    {"from": "UTC", "to": "America/New_York", "utc": "2026-11-01T01:30:00Z", "expect": "2026-11-01T05:30:00Z", "note": "1:30 happens twice in NY; first occurrence (EDT)"},
+    {"from": "America/Chicago", "to": "America/Chicago", "utc": "2026-11-10T15:00:00Z", "expect": "2026-11-10T15:00:00Z", "note": "same zone: unchanged"}
+  ],
+  "needsLabel": [
+    {"event": "America/Los_Angeles", "viewer": "America/New_York", "utc": "2026-11-10T17:00:00Z", "expect": true},
+    {"event": "America/Toronto", "viewer": "America/New_York", "utc": "2026-11-10T17:00:00Z", "expect": false, "note": "different zone, same offset"},
+    {"event": "America/Phoenix", "viewer": "America/Los_Angeles", "utc": "2026-12-10T17:00:00Z", "expect": true, "note": "Phoenix UTC-7, LA UTC-8 in winter"},
+    {"event": "America/Phoenix", "viewer": "America/Los_Angeles", "utc": "2026-07-10T17:00:00Z", "expect": false, "note": "both UTC-7 in summer"},
+    {"event": null, "viewer": "America/New_York", "utc": "2026-11-10T17:00:00Z", "expect": false, "note": "floating"},
+    {"event": "Not/AZone", "viewer": "America/New_York", "utc": "2026-11-10T17:00:00Z", "expect": false, "note": "unknown zone"}
+  ]
+}

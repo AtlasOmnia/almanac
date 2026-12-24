@@ -1,0 +1,15 @@
+<UserControl x:Class="Almanac.App.Views.QuickAddBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="4">
+        <Grid ColumnSpacing="6">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBox x:Name="QuickInput" Text="{Binding QuickText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                PlaceholderText="Add anything — Lunch with Sam Fri 1pm at Joe’s" FontSize="16" KeyDown="QuickKeyDown" AutomationProperties.Name="Quick add event or reminder" />
+            <ComboBox Grid.Column="1" Width="165" ItemsSource="{Binding QuickZoneChoices}" SelectedItem="{Binding QuickZone, Mode=TwoWay}" AutomationProperties.Name="Quick add event time zone" ToolTipService.ToolTip="Event time zone; reminders use this PC’s local time" />
+            <Button Grid.Column="2" Content="Add" Command="{Binding AddQuickCommand}" Style="{StaticResource AccentButtonStyle}" />
+        </Grid>
+        <TextBlock Text="{Binding Preview}" FontSize="12" TextWrapping="Wrap" Opacity="0.8" />
+        <TextBlock Text="{Binding Message}" FontSize="12" Opacity="0.65" AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
+</UserControl>

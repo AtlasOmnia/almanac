@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <DefineConstants>$(DefineConstants);STORE_TESTS;MAIN_VIEWMODEL_TESTS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="../../src/Almanac.Core/Almanac.Core.csproj" />
+    <Compile Include="../../src/Almanac.App/LocalDataStore.cs" Link="App/LocalDataStore.cs" />
+    <Compile Include="../../src/Almanac.App/ViewModels/*.cs" Link="App/ViewModels/%(Filename)%(Extension)" />
+    <Compile Include="../../src/Almanac.App/Services/*.cs" Exclude="../../src/Almanac.App/Services/StoreDispatcher.cs;../../src/Almanac.App/Services/ThemeService.cs" Link="App/Services/%(Filename)%(Extension)" />
+    <Compile Include="../Almanac.Core.Tests/LocalDataStoreTests.cs" Link="LocalDataStoreTests.cs" />
+    <Compile Include="../Almanac.Core.Tests/LocalDataStoreEdgeTests.cs" Link="LocalDataStoreEdgeTests.cs" />
+    <Compile Include="../Almanac.Core.Tests/MainViewModelTests.cs" Link="MainViewModelTests.cs" />
+    <Compile Include="../Almanac.Core.Tests/SyncSchedulerTests.cs" Link="SyncSchedulerTests.cs" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,7 @@
 # Building and testing
 
+This page covers the Mac app and Hermes plugin. For Windows, see [Windows/README.md](Windows/README.md).
+
 The Xcode project is included. The app uses Apple's SDKs (including SwiftUI, EventKit, AppKit, MapKit and CryptoKit) and the local `Sync` package. This package contains edit conflict checks, not a server. No remote Swift packages are required. XcodeGen is only needed to regenerate the project from `project.yml`.
 
 From the root on a Mac, with Xcode selected, use a fresh build directory:

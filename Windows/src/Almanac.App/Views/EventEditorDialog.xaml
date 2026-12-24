@@ -1,0 +1,57 @@
+<ContentDialog
+    x:Class="Almanac.App.Views.EventEditorDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="{Binding Heading}" PrimaryButtonText="Save" CloseButtonText="Cancel"
+    DefaultButton="Primary" PrimaryButtonClick="SaveClicked">
+    <ScrollViewer x:Name="EditorRoot" VerticalScrollBarVisibility="Auto" MaxHeight="650">
+        <StackPanel x:Name="EditorFields" Width="460" Spacing="12" Padding="0,0,12,8">
+            <TextBlock Text="{Binding AccessExplanation}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            <TextBox IsReadOnly="{Binding IsEditorReadOnly}" Header="Title" Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Event title" />
+            <ComboBox IsEnabled="{Binding CanEditFields}" Header="Calendar" ItemsSource="{Binding Calendars}" DisplayMemberPath="Title"
+                      SelectedItem="{Binding Calendar, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+            <TextBox IsReadOnly="{Binding IsEditorReadOnly}" Header="Location" Text="{Binding Location, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <ComboBox Header="Time zone" ItemsSource="{Binding ZoneChoices}" SelectedItem="{Binding Zone, Mode=TwoWay}" IsEnabled="{Binding CanEditTimedFields}" HorizontalAlignment="Stretch" />
+            <TextBlock Text="{Binding YourTime}" TextWrapping="Wrap" />
+            <CheckBox IsEnabled="{Binding CanEditFields}" Content="All day" IsChecked="{Binding IsAllDay, Mode=TwoWay}" />
+            <Grid ColumnSpacing="12" RowSpacing="8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <DatePicker IsEnabled="{Binding CanEditFields}" Header="Start date" Date="{Binding StartDate, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+                <DatePicker IsEnabled="{Binding CanEditFields}" Grid.Column="1" Header="End date" Date="{Binding EndDate, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+                <TimePicker Grid.Row="1" Header="Start time (event zone)" Time="{Binding StartTime, Mode=TwoWay}" IsEnabled="{Binding CanEditTimedFields}" />
+                <TimePicker Grid.Row="1" Grid.Column="1" Header="End time (event zone)" Time="{Binding EndTime, Mode=TwoWay}" IsEnabled="{Binding CanEditTimedFields}" />
+            </Grid>
+            <TextBlock Text="For all-day events, the end date is exclusive: choose the following day for a one-day event."
+                       TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
+            <ComboBox Header="Repeat" ItemsSource="{Binding RepeatChoices}" SelectedItem="{Binding Repeat, Mode=TwoWay}" IsEnabled="{Binding CanChangeRepeat}" HorizontalAlignment="Stretch" />
+            <ComboBox Header="Recurring scope" Visibility="Collapsed" ItemsSource="{Binding ScopeChoices}"
+                      SelectedItem="{Binding ScopeChoice, Mode=TwoWay}" IsEnabled="{Binding CanChooseScope}" PlaceholderText="Choose scope" HorizontalAlignment="Stretch" />
+            <TextBox IsReadOnly="{Binding IsEditorReadOnly}" Header="Windows alerts (minutes before start, comma-separated)" PlaceholderText="None, or e.g. 0, 15, 60"
+                     Text="{Binding Alerts, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <CheckBox Content="Show as free" IsChecked="{Binding IsFree, Mode=TwoWay}" IsEnabled="{Binding SupportsLocalFields}" />
+            <TextBox IsReadOnly="{Binding IsEditorReadOnly}" Header="Video call or URL" Text="{Binding Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Header="Attendee names (one per line)" AcceptsReturn="True" MinHeight="70" TextWrapping="Wrap" IsEnabled="{Binding SupportsLocalFields}"
+                     Text="{Binding Attendees, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Header="Attendee emails (one per line)" AcceptsReturn="True" MinHeight="70" TextWrapping="Wrap" IsEnabled="{Binding SupportsLocalFields}"
+                     Text="{Binding AttendeeEmails, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Attendees are stored locally. Saving does not send invitations." FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding NotesNotice}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            <TextBox IsReadOnly="{Binding NotesReadOnly}" Header="Notes" AcceptsReturn="True" MinHeight="90" TextWrapping="Wrap"
+                     Text="{Binding Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <StackPanel x:Name="AttachmentHost" />
+            <TextBlock Text="{Binding MacAttachmentText}" TextWrapping="Wrap" />
+            <TextBlock x:Name="AttachmentError" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock Text="Travel time" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
+            <ComboBox Header="Travel" ItemsSource="{Binding TravelChoices}" SelectedItem="{Binding TravelMode, Mode=TwoWay}" IsEnabled="{Binding SupportsLocalFields}" HorizontalAlignment="Stretch" />
+            <NumberBox Header="Fixed duration (minutes)" Minimum="1" Maximum="10080" SmallChange="5" SpinButtonPlacementMode="Compact"
+                       Value="{Binding FixedMinutes, Mode=TwoWay}" IsEnabled="{Binding SupportsLocalFields}" />
+            <ComboBox Header="Transport" ItemsSource="{Binding TransportChoices}" SelectedItem="{Binding Transport, Mode=TwoWay}" IsEnabled="{Binding SupportsLocalFields}" HorizontalAlignment="Stretch" />
+            <CheckBox Content="Time-to-leave alert preference" IsChecked="{Binding LeaveAlert, Mode=TwoWay}" IsEnabled="{Binding SupportsLocalFields}" />
+            <CheckBox Content="Block travel in calendar preference" IsChecked="{Binding BlockInCalendar, Mode=TwoWay}" IsEnabled="{Binding SupportsLocalFields}" />
+            <TextBlock Text="Automatic travel needs a routing provider on Windows. Preferences and existing travel metadata are preserved; this editor does not generate route estimates, leave alarms, or travel blocks."
+                       TextWrapping="Wrap" FontSize="12" Opacity="0.75" />
+            <TextBlock Text="{Binding Error}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

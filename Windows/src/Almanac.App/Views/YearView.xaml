@@ -1,0 +1,10 @@
+<UserControl x:Class="Almanac.App.Views.YearView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Padding="18" Spacing="8">
+            <TextBlock x:Name="YearSummary" FontSize="12" Opacity="0.65" />
+            <Grid x:Name="Months" ColumnSpacing="18" RowSpacing="18" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

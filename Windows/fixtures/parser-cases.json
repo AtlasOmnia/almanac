@@ -1,0 +1,586 @@
+[
+  {
+    "input": "Lunch with Sam Friday 1pm at Joe's",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Lunch",
+      "attendees": [
+        "Sam"
+      ],
+      "location": "Joe's",
+      "date": "2030-03-08",
+      "hour": 13,
+      "allDay": false,
+      "durationMinutes": 60
+    }
+  },
+  {
+    "input": "Dentist tomorrow",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Dentist",
+      "date": "2030-03-05",
+      "allDay": true
+    }
+  },
+  {
+    "input": "remind me to call mom tomorrow at 5pm",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Reminder",
+      "title": "call mom",
+      "date": "2030-03-05",
+      "hour": 17
+    }
+  },
+  {
+    "input": "Team sync every monday 10am for 30 minutes #work alert 15 min",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Team sync",
+      "recurrence": "Weekly",
+      "calendarHint": "work",
+      "alertMinutes": 15,
+      "date": "2030-03-11",
+      "hour": 10,
+      "durationMinutes": 30
+    }
+  },
+  {
+    "input": "Gym tomorrow at 6",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Gym",
+      "date": "2030-03-05",
+      "hour": 18
+    }
+  },
+  {
+    "input": "Project kickoff",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Project kickoff",
+      "date": "2030-03-04",
+      "hour": 13,
+      "minute": 0,
+      "allDay": false,
+      "durationMinutes": 60
+    }
+  },
+  {
+    "input": "Standup daily 9:30am",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Standup",
+      "recurrence": "Daily",
+      "hour": 9,
+      "minute": 30
+    }
+  },
+  {
+    "input": "Dinner at Nobu with Alex and Priya 7pm",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Dinner",
+      "location": "Nobu",
+      "attendees": [
+        "Alex",
+        "Priya"
+      ],
+      "hour": 19
+    }
+  },
+  {
+    "input": "Design review tomorrow 2pm https://meet.google.com/abc-defg-hij",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Design review",
+      "date": "2030-03-05",
+      "hour": 14,
+      "urlHost": "meet.google.com"
+    }
+  },
+  {
+    "input": "Buy milk",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "forcedKind": "Reminder",
+    "expected": {
+      "kind": "Reminder",
+      "title": "Buy milk",
+      "startNull": true
+    }
+  },
+  {
+    "input": "reminder Buy milk",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Reminder",
+      "title": "Buy milk"
+    }
+  },
+  {
+    "input": "todo Send report",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Reminder",
+      "title": "Send report"
+    }
+  },
+  {
+    "input": "Reminder",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Reminder",
+      "title": "New Reminder"
+    }
+  },
+  {
+    "input": "Meeting in 2 hours",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Meeting",
+      "date": "2030-03-04",
+      "hour": 14
+    }
+  },
+  {
+    "input": "Planning for half an hour",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Planning"
+    }
+  },
+  {
+    "input": "Trip for 2 days",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Trip"
+    }
+  },
+  {
+    "input": "Pay rent every weekday",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Pay rent",
+      "recurrence": "Weekdays"
+    }
+  },
+  {
+    "input": "Anniversary yearly",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Anniversary",
+      "recurrence": "Yearly"
+    }
+  },
+  {
+    "input": "Call at noon",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Call",
+      "hour": 12
+    }
+  },
+  {
+    "input": "Dinner tomorrow 7:45 p.m.",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Dinner",
+      "date": "2030-03-05",
+      "hour": 19,
+      "minute": 45
+    }
+  },
+  {
+    "input": "  on   ",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "New Event"
+    }
+  },
+  {
+    "input": "Launch tomorrow 9am for 1.5 hours /ops alert 2 hours before",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Launch",
+      "calendarHint": "ops",
+      "alertMinutes": 120,
+      "date": "2030-03-05",
+      "hour": 9,
+      "durationMinutes": 90
+    }
+  },
+  {
+    "input": "remind me to call",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "forcedKind": "Event",
+    "expected": {
+      "kind": "Event",
+      "title": "call"
+    }
+  },
+  {
+    "input": "remind me tomorrow",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Reminder",
+      "title": "New Reminder",
+      "date": "2030-03-05"
+    }
+  },
+  {
+    "input": "Standup Oct 30",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Standup",
+      "date": "2030-10-30",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Pay invoice 30 Oct",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Pay invoice",
+      "date": "2030-10-30",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Review October 30th",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Review",
+      "date": "2030-10-30",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Conference Oct 30th 2028",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Conference",
+      "date": "2028-10-30",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Anniversary 10/30",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Anniversary",
+      "date": "2030-10-30",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Release 10/30/2028",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Release",
+      "date": "2028-10-30",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Planning next Friday",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Planning",
+      "date": "2030-03-08",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Review Friday",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Review",
+      "date": "2030-03-08",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Submit in 2 days",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Submit",
+      "date": "2030-03-06",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Trip in 2 weeks",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Trip",
+      "date": "2030-03-18",
+      "allDay": true
+    }
+  },
+  {
+    "input": "Remind me in 2 hours",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Reminder",
+      "title": "New Reminder",
+      "date": "2030-03-04",
+      "hour": 14
+    }
+  },
+  {
+    "input": "Focus in 30 minutes",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Focus",
+      "date": "2030-03-04",
+      "hour": 12,
+      "minute": 30
+    }
+  },
+  {
+    "input": "Standup this evening",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Standup",
+      "date": "2030-03-04",
+      "hour": 18
+    }
+  },
+  {
+    "input": "Dinner tonight",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Dinner",
+      "date": "2030-03-04",
+      "hour": 18
+    }
+  },
+  {
+    "input": "Lunch at 3",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Lunch",
+      "date": "2030-03-04",
+      "hour": 15
+    }
+  },
+  {
+    "input": "Call 13:05",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Call",
+      "date": "2030-03-04",
+      "hour": 13,
+      "minute": 5
+    }
+  },
+  {
+    "input": "Appointment on 2030-10-30 at noon",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Appointment",
+      "date": "2030-10-30",
+      "hour": 12
+    }
+  },
+  {
+    "input": "Reminder for 2030-10-30 at midnight",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Reminder",
+      "title": "New Reminder",
+      "date": "2030-10-30",
+      "hour": 0
+    }
+  },
+  {
+    "input": "Workshop Oct 30 from 2 to 4pm",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Workshop",
+      "date": "2030-10-30",
+      "hour": 14,
+      "endHour": 16,
+      "endMinute": 0,
+      "durationMinutes": 120
+    }
+  },
+  {
+    "input": "Class Oct 30 1-3pm",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Class",
+      "date": "2030-10-30",
+      "hour": 13,
+      "endHour": 15,
+      "endMinute": 0,
+      "durationMinutes": 120
+    }
+  },
+  {
+    "input": "Conference 30 Oct 9:15am-11:45am",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Conference",
+      "date": "2030-10-30",
+      "hour": 9,
+      "minute": 15,
+      "endHour": 11,
+      "endMinute": 45,
+      "durationMinutes": 150
+    }
+  },
+  {
+    "input": "Breakfast on Oct 30 at 1pm",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Breakfast",
+      "date": "2030-10-30",
+      "hour": 13
+    }
+  },
+  {
+    "input": "Early meeting 2:30am",
+    "now": "2030-03-10T00:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Early meeting",
+      "date": "2030-03-10",
+      "hour": 3,
+      "minute": 0
+    }
+  },
+  {
+    "input": "Early meeting 1:30am",
+    "now": "2030-11-03T00:00:00-04:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Early meeting",
+      "date": "2030-11-03",
+      "hour": 1,
+      "minute": 30,
+      "offset": "-04:00"
+    }
+  },
+  {
+    "input": "Dinner tonight 7pm",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Dinner",
+      "date": "2030-03-04",
+      "hour": 19
+    }
+  },
+  {
+    "input": "Release version 4",
+    "now": "2030-03-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Release version 4",
+      "hour": 13
+    }
+  },
+  {
+    "input": "Holiday tomorrow",
+    "now": "2030-03-09T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "expected": {
+      "kind": "Event",
+      "title": "Holiday",
+      "date": "2030-03-10",
+      "allDay": true,
+      "hour": 0,
+      "endHour": 0,
+      "durationMinutes": 1380
+    }
+  }
+]
