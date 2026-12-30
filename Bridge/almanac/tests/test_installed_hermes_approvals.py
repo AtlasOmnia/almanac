@@ -36,7 +36,7 @@ def digest(path):
 @pytest.mark.parametrize("case", CASES)
 def test_installed_approval_flow(case, tmp_path):
     if not tmp_path.resolve().is_relative_to((CLONE / "build").resolve()):
-        pytest.skip("Use the clone-local --basetemp in the README for isolated approval tests")
+        pytest.skip("Use the clone-local --basetemp in DEVELOPMENT.md for isolated approval tests")
     assert (SOURCE / "approval" / "gate.py").is_file(), "Installed Hermes source required"
     # HOME is outside ~/.hermes: named-profile and shared-root discovery cannot
     # resolve this disposable environment onto the running user's profile.
